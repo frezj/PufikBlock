@@ -1,0 +1,96 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md"]
+  schedule:
+    # Fresh filter lists every Friday
+    - cron: "17 3 * * 5"
+  workflow_dispatch:
+    inputs:
+      upstream:
+        description: uBlock Origin Lite version, "latest" for the newest one
+        default: latest
+      runner:
+        description: Mac to build on
+        type: choice
+        options: [macos-26-intel, macos-26]
+        default: macos-26-intel
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build
+  cancel-in-progress: true
+
+jobs:
+  guard:
+    name: Tab guard in WebKit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm install
+      - run: npx playwright install --with-deps webkit
+      - run: npm test
+
+  app:
+    name: iPhone app
+    needs: guard
+    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: brew install xcodegen
+      - name: Extension
+        run: node scripts/build-extension.mjs ${{ inputs.upstream || (github.event_name == 'schedule' && 'latest') || '' }}
+      - name: App
+        run: set -o pipefail; bash scripts/build-app.sh 2>&1 | tee build/app.log
+      - uses: actions/upload-artifact@v5
+        with:
+          name: pufik-block-ios
+          path: build/pufik-block-ios.ipa
+
+      - name: Safari in the simulator
+        id: phone
+        run: |
+          node tests/phone-server.mjs &
+          name=$(xcrun simctl list devices available | grep -oE 'iPhone 17 Pro Max' | head -1)
+          xcrun simctl boot "$name" || true
+          xcrun simctl bootstatus "$name"
+          set -o pipefail
+          xcodebuild test \
+            -project app/PufikBlock.xcodeproj -scheme PufikBlock \
+            -destination "platform=iOS Simulator,name=$name,OS=latest" \
+            -derivedDataPath build/derived 2>&1 | grep -vE '^(    (export|cd|builtin)|$)' > build/phone.log
+          grep -E 'PUFIK|error:|Test Case|\*\* TEST' build/phone.log | cut -c1-400
+
+      - name: Pictures
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/pufik-shots && cd /tmp/pufik-shots
+          cp "$GITHUB_WORKSPACE"/build/*.log . || true
+          git init -q -b ci-out && git add -A
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "run $GITHUB_RUN_NUMBER"
+          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" ci-out
+
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(cat build/version.txt)
+          if gh release view "$version" >/dev/null 2>&1; then
+            gh release upload "$version" build/pufik-block-ios.ipa --clobber
+          else
+            gh release create "$version" build/pufik-block-ios.ipa --title "Pufik Block $version" \
+              --notes "Filter lists from uBlock Origin Lite. How to install: see the README."
+          fi
