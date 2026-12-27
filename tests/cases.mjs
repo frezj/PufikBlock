@@ -45,6 +45,8 @@ export const attacks = {
     'transparent layer that stays': {
         html: page(LINK + '<div id=layer style="position:fixed;inset:0;z-index:99999"></div>',
             `layer.onclick=()=>window.open(AD)`), at: ALBUM },
+    'almost transparent link over the page': {
+        html: page(`<div style="position:relative;display:inline-block">${BUTTON}<a href="${AD}" target=_blank style="position:absolute;inset:0;background:rgba(0,0,0,.01)"></a></div>`), at: HOME, title: 'pressed' },
     'link in a shadow root over the page': {
         html: page(LINK + '<div id=host></div>', `host.attachShadow({mode:'closed'}).innerHTML='<a href="'+AD+'" target=_blank style="position:fixed;inset:0;z-index:99999"></a>'`), at: ALBUM },
     'hidden link pressed by script': {
@@ -102,6 +104,18 @@ export const attacks = {
         html: page(BUTTON, `history.pushState(1,'','#a');window.addEventListener('popstate',()=>{location.href=AD})`), at: HOME, back: true },
     'transparent frame over the page': {
         html: page(LINK + `<iframe src="https://ads.test/frame" style="position:fixed;inset:0;width:100%;height:100%;border:0;opacity:0;z-index:99999"></iframe>`), at: HOME },
+    'link made in a frame and pressed there': {
+        html: page(LINK, `document.addEventListener('click',e=>{if(!e.isTrusted)return;const f=document.createElement('iframe');document.body.append(f);const d=f.contentDocument;const a=d.createElement('a');a.href=AD;a.target='_blank';d.body.append(a);a.click()})`), at: ALBUM },
+    'link made in a frame, detached': {
+        html: page(BUTTON, `document.addEventListener('click',e=>{if(!e.isTrusted)return;const f=document.createElement('iframe');document.body.append(f);const a=f.contentDocument.createElement('a');a.href=AD;a.target='_blank';document.body.append(a);a.click()})`), at: HOME, title: 'pressed' },
+    'invisible button of an ad form': {
+        html: page(LINK + `<form action="${AD}" target=_blank><button style="position:fixed;inset:0;width:100%;height:100%;opacity:0;z-index:99999">x</button></form>`), at: ALBUM },
+    'page rewritten with document.open': {
+        html: page('', `setTimeout(()=>{document.open();document.write('<body style="margin:0"><a id=go href="/album" style="display:block;padding:60px">Album</a><a href="'+AD+'" target=_blank style="position:fixed;inset:0;z-index:99999"></a>');document.close()},20)`), at: ALBUM },
+    'link pressed on touchend': {
+        html: page(LINK, `for(const t of ['touchend','mouseup'])document.addEventListener(t,()=>{const a=document.createElement('a');a.href=AD;a.target='_blank';a.dispatchEvent(new MouseEvent('click'))})`), at: ALBUM },
+    'new tab to its own redirect after a blocked one': {
+        html: page(BUTTON, `document.addEventListener('click',()=>{window.open(AD);window.open('/go?ad')})`), at: HOME },
     'open() deleted to get the original back': {
         html: page(LINK, `document.addEventListener('click',()=>{try{delete window.open}catch{};(window.open||Window.prototype.open||(()=>{}))(AD)})`), at: ALBUM, bare: false },
 };
@@ -128,6 +142,12 @@ export const normal = {
     'automatic redirect without a tap': { html: page('<p id=go>Wait', `setTimeout(()=>location.replace('${EXT}'),50)`), at: EXT, noTap: true },
     'search form': { html: page('<form action="/search"><input name=q value=1><button id=go>Find</button></form>'), at: 'https://site.test/search?q=1' },
     'embedded player with its own link': { html: page(`<iframe id=go src="https://player.test/embed" style="width:300px;height:100px;border:0"></iframe>`), at: HOME, tabs: [ 'https://player.test/watch' ] },
+    'form opens a new tab of another site': { html: page('<form action="https://pay.test/order" target=_blank><button id=go>Donate</button></form>'), at: HOME, tabs: [ 'https://pay.test/order?' ] },
+    'icon font link': { html: page(`<style>.i::before{content:"T"}</style><a id=go href="${EXT}" target=_blank style="display:inline-block;padding:30px"><i class=i></i></a>`), at: HOME, tabs: [ EXT ] },
+    'icon link drawn with a mask': { html: page(`<a id=go href="${EXT}" target=_blank style="display:inline-block"><span style="display:block;width:60px;height:60px;background:currentColor;-webkit-mask-image:linear-gradient(#000,#000)"></span></a>`), at: HOME, tabs: [ EXT ] },
+    'icon link with a web component': { html: page(`<a id=go href="${EXT}" target=_blank style="display:inline-block;padding:30px"><my-icon></my-icon></a>`), at: HOME, tabs: [ EXT ] },
+    'svg link': { html: page(`<svg width=200 height=100><a href="${EXT}"><rect id=go width=200 height=100 fill=teal /></a></svg>`), at: EXT },
+    'page with document.write still works': { html: page('', `document.write('<a id=go href="/album">Album</a>')`), at: ALBUM },
     'back works': { html: page('<button id=go onclick="history.pushState(1,\'\',\'#a\')">Next</button>'), at: HOME, back: true },
 };
 
