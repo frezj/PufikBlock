@@ -1,0 +1,561 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project app/PufikBlock.xcodeproj -scheme PufikBlock -destination "platform=iOS Simulator,name=iPhone 17e,OS=latest" -derivedDataPath build/derived
+
+--- xcodebuild: WARNING: Using the first of multiple matching destinations:
+{ platform:iOS Simulator, arch:arm64, id:A1A70056-8531-4E08-904B-B405ED12AC34, OS:26.5, name:iPhone 17e }
+{ platform:iOS Simulator, arch:x86_64, id:A1A70056-8531-4E08-904B-B405ED12AC34, OS:26.5, name:iPhone 17e }
+2026-12-27 12:49:38.375904+0000 UITests-Runner[13317:41881] [Default] Running tests...
+objc[13317]: Class UIAccessibilityLoaderWebShared is implemented in both /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebCore.axbundle/WebCore (0x108ac8310) and /Library/Developer/CoreSimulator/Volumes/iOS_23F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 26.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/AccessibilityBundles/WebKit.axbundle/WebKit (0x108b5c398). This may cause spurious casting failures and mysterious crashes. One of the duplicates must be removed or renamed.
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-27 12:49:53.864.
+Test Suite 'UITests.xctest' started at 2026-12-27 12:49:53.865.
+Test Suite 'UITests' started at 2026-12-27 12:49:53.865.
+Test Case '-[UITests.UITests testSafari]' started.
+    t =     0.00s Start Test at 2026-12-27 12:49:53.869
+    t =     1.32s Set Up
+    t =     1.33s Open com.apple.mobilesafari
+    t =     1.33s     Launch com.apple.mobilesafari
+    t =    16.67s         Setting up automation session
+    t =    16.80s         Wait for com.apple.mobilesafari to idle
+    t =    22.83s Checking existence of `"Continue" Button`
+    t =    23.04s Checking existence of `"Not Now" Button`
+    t =    23.08s Checking existence of `"Close" Button`
+    t =    23.16s Checking existence of `"Done" Button`
+2026-12-27 12:50:17.187287+0000 UITests-Runner[13317:42994] [connection] nw_socket_handle_socket_event [C1.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 12:50:17.187505+0000 UITests-Runner[13317:42994] [connection] nw_endpoint_flow_failed_with_error [C1.1.1 ::1.8000 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =    23.59s Open com.apple.mobilesafari with URL http://localhost:8000/layer
+    t =    23.59s     Launch com.apple.mobilesafari
+    t =    23.68s         Setting up automation session
+    t =    23.68s         Wait for com.apple.mobilesafari to idle
+    t =    30.80s Tap Application 'com.apple.mobilesafari'[0.50, 0.45]
+    t =    30.80s     Wait for com.apple.mobilesafari to idle
+    t =    30.81s     Find the Application 'com.apple.mobilesafari'
+    t =    30.88s     Check for interrupting elements affecting "Safari" Application
+    t =    31.02s     Synthesize event
+    t =    31.03s         Find the Application 'com.apple.mobilesafari'
+    t =    31.05s         Find the Application 'com.apple.mobilesafari'
+    t =    31.10s         Find the Application 'com.apple.mobilesafari'
+    t =    31.55s     Wait for com.apple.mobilesafari to idle
+2026-12-27 12:50:30.581944+0000 UITests-Runner[13317:45149] [connection] nw_socket_handle_socket_event [C2.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 12:50:30.583010+0000 UITests-Runner[13317:45149] [connection] nw_endpoint_flow_failed_with_error [C2.1.1 ::1.8000 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+PUFIK /layer: ["localhost/layer"]
+/Users/runner/work/PufikBlock/PufikBlock/app/UITests.swift:123: error: -[UITests.UITests testSafari] : XCTAssertTrue failed - the attack itself is broken
+    t =    38.36s Open com.frezj.pufikblock
+    t =    38.36s     Launch com.frezj.pufikblock
+2026-12-27 12:50:35.322 xcodebuild[2570:11478] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-27 12:50:35.323 xcodebuild[2570:11478] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    50.84s         Setting up automation session
+    t =    52.90s         Wait for com.frezj.pufikblock to idle
+    t =    57.92s Tap "open-settings" Button
+    t =    57.92s     Wait for com.frezj.pufikblock to idle
+    t =    57.92s     Find the "open-settings" Button
+    t =    58.04s     Check for interrupting elements affecting "open-settings" Button
+    t =    58.09s     Synthesize event
+    t =    58.50s     Wait for com.frezj.pufikblock to idle
+    t =    58.51s Wait for com.apple.Preferences to become Running Foreground
+    t =    59.03s Waiting 30.0s for Switch (First Match) to exist
+    t =    60.03s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    60.03s         Checking existence of `Switch (First Match)`
+    t =    61.57s         Capturing element debug description
+    t =    62.08s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    62.08s         Checking existence of `Switch (First Match)`
+    t =    64.58s         Capturing element debug description
+    t =    65.11s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    65.11s         Checking existence of `Switch (First Match)`
+    t =    66.55s         Capturing element debug description
+    t =    67.06s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    67.06s         Checking existence of `Switch (First Match)`
+    t =    67.34s         Capturing element debug description
+    t =    68.04s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    68.05s         Checking existence of `Switch (First Match)`
+    t =    68.27s         Capturing element debug description
+    t =    69.03s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    69.05s         Checking existence of `Switch (First Match)`
+    t =    69.25s         Capturing element debug description
+    t =    70.03s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    70.03s         Checking existence of `Switch (First Match)`
+    t =    70.16s         Capturing element debug description
+    t =    71.10s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    71.10s         Checking existence of `Switch (First Match)`
+    t =    71.25s         Capturing element debug description
+    t =    72.08s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    72.08s         Checking existence of `Switch (First Match)`
+    t =    72.18s         Capturing element debug description
+    t =    73.03s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    73.03s         Checking existence of `Switch (First Match)`
+    t =    73.13s         Capturing element debug description
+    t =    74.03s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    74.03s         Checking existence of `Switch (First Match)`
+    t =    74.13s         Capturing element debug description
+    t =    75.10s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    75.10s         Checking existence of `Switch (First Match)`
+    t =    75.19s         Capturing element debug description
+    t =    76.03s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    76.03s         Checking existence of `Switch (First Match)`
+    t =    76.12s         Capturing element debug description
+    t =    77.03s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    77.03s         Checking existence of `Switch (First Match)`
+    t =    77.12s         Capturing element debug description
+    t =    78.05s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    78.05s         Checking existence of `Switch (First Match)`
+    t =    78.12s         Capturing element debug description
+    t =    79.05s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    79.06s         Checking existence of `Switch (First Match)`
+    t =    79.15s         Capturing element debug description
+    t =    80.08s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    80.08s         Checking existence of `Switch (First Match)`
+    t =    80.18s         Capturing element debug description
+    t =    81.03s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    81.03s         Checking existence of `Switch (First Match)`
+    t =    81.12s         Capturing element debug description
+    t =    82.04s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    82.04s         Checking existence of `Switch (First Match)`
+    t =    82.16s         Capturing element debug description
+    t =    83.09s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    83.10s         Checking existence of `Switch (First Match)`
+    t =    83.19s         Capturing element debug description
+    t =    84.03s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    84.03s         Checking existence of `Switch (First Match)`
+    t =    84.13s         Capturing element debug description
+    t =    85.08s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    85.08s         Checking existence of `Switch (First Match)`
+    t =    85.21s         Capturing element debug description
+    t =    86.03s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    86.03s         Checking existence of `Switch (First Match)`
+    t =    86.14s         Capturing element debug description
+    t =    87.03s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    87.03s         Checking existence of `Switch (First Match)`
+    t =    87.13s         Capturing element debug description
+    t =    88.08s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    88.08s         Checking existence of `Switch (First Match)`
+    t =    88.18s         Capturing element debug description
+    t =    89.03s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =    89.03s         Checking existence of `Switch (First Match)`
+    t =    89.13s         Capturing element debug description
+    t =    89.13s     Checking existence of `Switch (First Match)`
+    t =    89.22s Collecting debug information to assist test failure triage
+    t =    89.22s     Requesting snapshot of accessibility hierarchy for app with pid 15104
+    t =    89.40s Checking existence of `"Pufik Block" StaticText`
+    t =    89.52s Open com.frezj.pufikblock
+    t =    89.53s     Launch com.frezj.pufikblock
+    t =    89.53s         Terminate com.frezj.pufikblock:14860
+2026-12-27 12:51:25.337 xcodebuild[2570:11478] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-27 12:51:25.341 xcodebuild[2570:11478] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =    94.02s         Setting up automation session
+    t =    95.87s         Wait for com.frezj.pufikblock to idle
+    t =   100.85s Tap "open-settings" Button
+    t =   100.85s     Wait for com.frezj.pufikblock to idle
+    t =   100.86s     Find the "open-settings" Button
+    t =   100.96s     Check for interrupting elements affecting "open-settings" Button
+    t =   101.03s     Synthesize event
+    t =   101.40s     Wait for com.frezj.pufikblock to idle
+    t =   101.52s Wait for com.apple.Preferences to become Running Foreground
+    t =   102.75s Waiting 30.0s for Switch (First Match) to exist
+    t =   103.81s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   103.81s         Checking existence of `Switch (First Match)`
+    t =   104.02s         Capturing element debug description
+    t =   104.76s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   104.76s         Checking existence of `Switch (First Match)`
+    t =   104.85s         Capturing element debug description
+    t =   105.76s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   105.76s         Checking existence of `Switch (First Match)`
+    t =   105.85s         Capturing element debug description
+    t =   106.78s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   106.78s         Checking existence of `Switch (First Match)`
+    t =   106.91s         Capturing element debug description
+    t =   107.81s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   107.81s         Checking existence of `Switch (First Match)`
+    t =   107.90s         Capturing element debug description
+    t =   108.76s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   108.76s         Checking existence of `Switch (First Match)`
+    t =   108.84s         Capturing element debug description
+    t =   109.76s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   109.76s         Checking existence of `Switch (First Match)`
+    t =   109.90s         Capturing element debug description
+    t =   110.83s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   110.83s         Checking existence of `Switch (First Match)`
+    t =   110.94s         Capturing element debug description
+    t =   111.77s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   111.77s         Checking existence of `Switch (First Match)`
+    t =   111.86s         Capturing element debug description
+    t =   112.76s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   112.76s         Checking existence of `Switch (First Match)`
+    t =   112.88s         Capturing element debug description
+    t =   113.81s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   113.81s         Checking existence of `Switch (First Match)`
+    t =   113.89s         Capturing element debug description
+    t =   114.81s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   114.81s         Checking existence of `Switch (First Match)`
+    t =   114.91s         Capturing element debug description
+    t =   115.76s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   115.76s         Checking existence of `Switch (First Match)`
+    t =   115.83s         Capturing element debug description
+    t =   116.76s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   116.76s         Checking existence of `Switch (First Match)`
+    t =   116.89s         Capturing element debug description
+    t =   117.83s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   117.83s         Checking existence of `Switch (First Match)`
+    t =   117.92s         Capturing element debug description
+    t =   118.76s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   118.76s         Checking existence of `Switch (First Match)`
+    t =   118.88s         Capturing element debug description
+    t =   119.76s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   119.76s         Checking existence of `Switch (First Match)`
+    t =   119.85s         Capturing element debug description
+    t =   120.76s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   120.76s         Checking existence of `Switch (First Match)`
+    t =   120.88s         Capturing element debug description
+    t =   121.82s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   121.82s         Checking existence of `Switch (First Match)`
+    t =   121.93s         Capturing element debug description
+    t =   122.76s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   122.76s         Checking existence of `Switch (First Match)`
+    t =   122.86s         Capturing element debug description
+    t =   123.77s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   123.77s         Checking existence of `Switch (First Match)`
+    t =   123.86s         Capturing element debug description
+    t =   124.76s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   124.76s         Checking existence of `Switch (First Match)`
+    t =   124.89s         Capturing element debug description
+    t =   125.81s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   125.81s         Checking existence of `Switch (First Match)`
+    t =   125.97s         Capturing element debug description
+    t =   126.81s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   126.81s         Checking existence of `Switch (First Match)`
+    t =   126.92s         Capturing element debug description
+    t =   127.76s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   127.76s         Checking existence of `Switch (First Match)`
+    t =   127.86s         Capturing element debug description
+    t =   128.76s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   128.76s         Checking existence of `Switch (First Match)`
+    t =   129.03s         Capturing element debug description
+    t =   129.76s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   129.76s         Checking existence of `Switch (First Match)`
+    t =   129.89s         Capturing element debug description
+    t =   130.76s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   130.76s         Checking existence of `Switch (First Match)`
+    t =   130.89s         Capturing element debug description
+    t =   131.81s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   131.81s         Checking existence of `Switch (First Match)`
+    t =   131.92s         Capturing element debug description
+    t =   132.77s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   132.77s         Checking existence of `Switch (First Match)`
+    t =   133.04s         Capturing element debug description
+    t =   133.04s     Checking existence of `Switch (First Match)`
+    t =   133.52s Collecting debug information to assist test failure triage
+    t =   133.53s     Requesting snapshot of accessibility hierarchy for app with pid 15104
+    t =   133.98s Checking existence of `"Pufik Block" StaticText`
+    t =   134.25s Terminate com.apple.Preferences:15104
+    t =   135.26s Open com.apple.Preferences
+    t =   135.27s     Launch com.apple.Preferences
+    t =   136.94s         Setting up automation session
+    t =   138.70s         Wait for com.apple.Preferences to idle
+    t =   148.27s Checking existence of `"Apps" Button`
+    t =   148.65s Checking existence of `"Apps" StaticText`
+    t =   148.90s Swipe up Application 'com.apple.Preferences'
+    t =   148.90s     Wait for com.apple.Preferences to idle
+    t =   148.91s     Find the Application 'com.apple.Preferences'
+    t =   148.98s     Check for interrupting elements affecting "Settings" Application
+    t =   149.04s     Synthesize event
+    t =   149.56s     Wait for com.apple.Preferences to idle
+    t =   152.60s Checking existence of `"Apps" Button`
+    t =   152.74s Find the "Apps" Button
+    t =   152.88s Find the "com.apple.settings.apps" Button
+    t =   152.98s Find the Application 'com.apple.Preferences'
+    t =   153.03s Tap "com.apple.settings.apps" Button
+    t =   153.03s     Wait for com.apple.Preferences to idle
+    t =   153.03s     Find the "com.apple.settings.apps" Button
+    t =   153.12s     Check for interrupting elements affecting "com.apple.settings.apps" Button
+    t =   153.19s     Synthesize event
+    t =   153.49s     Wait for com.apple.Preferences to idle
+    t =   158.40s Checking existence of `"Safari" Button`
+    t =   158.55s Checking existence of `"Safari" StaticText`
+    t =   158.69s Swipe up Application 'com.apple.Preferences'
+    t =   158.69s     Wait for com.apple.Preferences to idle
+    t =   158.69s     Find the Application 'com.apple.Preferences'
+    t =   158.74s     Check for interrupting elements affecting "Settings" Application
+    t =   158.80s     Synthesize event
+    t =   159.31s     Wait for com.apple.Preferences to idle
+    t =   162.27s Checking existence of `"Safari" Button`
+    t =   162.47s Find the "Safari" Button
+    t =   162.71s Checking existence of `"Safari" StaticText`
+    t =   162.90s Find the "Safari" StaticText
+    t =   163.06s Swipe up Application 'com.apple.Preferences'
+    t =   163.06s     Wait for com.apple.Preferences to idle
+    t =   163.06s     Find the Application 'com.apple.Preferences'
+    t =   163.10s     Check for interrupting elements affecting "Settings" Application
+    t =   163.17s     Synthesize event
+    t =   163.67s     Wait for com.apple.Preferences to idle
+    t =   165.97s Checking existence of `"Safari" Button`
+    t =   166.06s Find the "Safari" Button
+    t =   166.16s Find the "com.apple.mobilesafari" Button
+    t =   166.24s Find the Application 'com.apple.Preferences'
+    t =   166.29s Tap "com.apple.mobilesafari" Button
+    t =   166.29s     Wait for com.apple.Preferences to idle
+    t =   166.30s     Find the "com.apple.mobilesafari" Button
+    t =   166.38s     Check for interrupting elements affecting "com.apple.mobilesafari" Button
+    t =   166.46s     Synthesize event
+    t =   166.76s     Wait for com.apple.Preferences to idle
+    t =   175.59s Checking existence of `"Extensions" Button`
+    t =   176.34s Checking existence of `"Extensions" StaticText`
+    t =   176.57s Find the "Extensions" StaticText
+    t =   176.71s Swipe up Application 'com.apple.Preferences'
+    t =   176.71s     Wait for com.apple.Preferences to idle
+    t =   176.71s     Find the Application 'com.apple.Preferences'
+    t =   176.83s     Check for interrupting elements affecting "Settings" Application
+    t =   176.97s     Synthesize event
+    t =   177.47s     Wait for com.apple.Preferences to idle
+    t =   180.42s Checking existence of `"Extensions" Button`
+    t =   180.83s Checking existence of `"Extensions" StaticText`
+    t =   181.05s Find the "Extensions" StaticText
+    t =   181.25s Find the "Extensions" StaticText
+    t =   181.42s Find the Application 'com.apple.Preferences'
+    t =   181.52s Tap "Extensions" StaticText
+    t =   181.52s     Wait for com.apple.Preferences to idle
+    t =   181.53s     Find the "Extensions" StaticText
+    t =   181.68s     Check for interrupting elements affecting "Extensions" StaticText
+    t =   181.79s     Synthesize event
+    t =   182.09s     Wait for com.apple.Preferences to idle
+    t =   186.60s Checking existence of `"Pufik Block" Button`
+    t =   186.67s Checking existence of `"Pufik Block" StaticText`
+    t =   186.72s Find the "Pufik Block" StaticText
+    t =   186.78s Find the "Pufik Block" StaticText
+    t =   186.83s Find the Application 'com.apple.Preferences'
+    t =   186.88s Tap "Pufik Block" StaticText
+    t =   186.88s     Wait for com.apple.Preferences to idle
+    t =   186.88s     Find the "Pufik Block" StaticText
+    t =   186.93s     Check for interrupting elements affecting "Pufik Block" StaticText
+    t =   187.03s     Synthesize event
+    t =   187.35s     Wait for com.apple.Preferences to idle
+    t =   192.08s Requesting snapshot of accessibility hierarchy for app with pid 17738
+    t =   192.42s Requesting snapshot of accessibility hierarchy for app with pid 17738
+PUFIK-UI extension:
+                        Button, 0x116e2b840, {{16.0, 47.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Extensions'
+                        StaticText, 0x116e2b980, {{150.3, 58.7}, {89.3, 20.7}}, label: 'Pufik Block'
+                                        Button, 0x116e2a1c0, {{30.0, 131.3}, {127.0, 28.0}}, identifier: 'Pufik Block', label: 'Pufik Block'
+                                          StaticText, 0x116e2a300, {{30.0, 131.3}, {127.0, 28.0}}, label: 'Pufik Block'
+                                        Button, 0x116e29a40, {{32.0, 188.0}, {326.0, 20.3}}, identifier: 'App', label: 'App, Pufik Block'
+                                          StaticText, 0x116e29b80, {{32.0, 188.0}, {31.0, 20.3}}, label: 'App'
+                                          StaticText, 0x116e29cc0, {{273.0, 188.0}, {85.0, 20.3}}, label: 'Pufik Block'
+                                    StaticText, 0x116e28dc0, {{32.0, 239.7}, {326.0, 21.3}}, label: 'Description'
+                                    StaticText, 0x116e28f00, {{32.0, 263.0}, {326.0, 42.3}}, label: 'Blocks ads, trackers and tabs that pages open without asking.'
+                                        Switch, 0x116e28140, {{32.0, 368.0}, {326.0, 28.0}}, identifier: 'Allow Extension', label: 'Allow Extension', value: 0
+                                          Button, 0x116eb52c0, {{32.0, 371.7}, {119.3, 20.3}}, identifier: 'Allow Extension', label: 'Allow Extension'
+                                          Switch, 0x116eb43c0, {{297.0, 368.0}, {63.0, 28.0}}, value: 0
+                                    StaticText, 0x116eb7c00, {{32.0, 478.7}, {326.0, 21.3}}, label: 'Webpage Contents and Browsing History'
+                                    StaticText, 0x116eb7d40, {{32.0, 502.0}, {326.0, 108.3}}, label: 'Can read and alter sensitive information on webpages, including passwords, phone numbers, and credit cards, and see your browsing history on the current tab’s webpage when you use the extension.'
+    t =   192.50s Waiting 10.0s for Switch (First Match) to exist
+    t =   193.55s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   193.57s         Checking existence of `Switch (First Match)`
+    t =   193.78s Checking existence of `Switch (First Match)`
+    t =   193.92s Find the Switch (First Match)
+    t =   194.02s Tap "Allow Extension" Switch[0.93, 0.50]
+    t =   194.02s     Wait for com.apple.Preferences to idle
+    t =   194.02s     Find the "Allow Extension" Switch
+    t =   194.08s     Check for interrupting elements affecting "Allow Extension" Switch
+    t =   194.27s     Synthesize event
+    t =   194.28s         Find the "Allow Extension" Switch
+    t =   194.52s         Find the "Allow Extension" Switch
+    t =   194.67s         Find the "Allow Extension" Switch
+    t =   195.14s     Wait for com.apple.Preferences to idle
+    t =   200.26s Requesting snapshot of accessibility hierarchy for app with pid 17738
+    t =   201.37s Requesting snapshot of accessibility hierarchy for app with pid 17738
+PUFIK-UI enabled:
+                        Button, 0x115f161c0, {{16.0, 47.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Extensions'
+                        StaticText, 0x115f16300, {{150.3, 58.7}, {89.3, 20.7}}, label: 'Pufik Block'
+                                        Button, 0x115f175c0, {{30.0, 131.3}, {127.0, 28.0}}, identifier: 'Pufik Block', label: 'Pufik Block'
+                                          StaticText, 0x115f17700, {{30.0, 131.3}, {127.0, 28.0}}, label: 'Pufik Block'
+                                        Button, 0x115f8b5c0, {{32.0, 188.0}, {326.0, 20.3}}, identifier: 'App', label: 'App, Pufik Block'
+                                          StaticText, 0x116e20000, {{32.0, 188.0}, {31.0, 20.3}}, label: 'App'
+                                          StaticText, 0x116e20140, {{273.0, 188.0}, {85.0, 20.3}}, label: 'Pufik Block'
+                                    StaticText, 0x116e20780, {{32.0, 239.7}, {326.0, 21.3}}, label: 'Description'
+                                    StaticText, 0x116e208c0, {{32.0, 263.0}, {326.0, 42.3}}, label: 'Blocks ads, trackers and tabs that pages open without asking.'
+                                        Switch, 0x116e212c0, {{32.0, 368.0}, {326.0, 28.0}}, identifier: 'Allow Extension', label: 'Allow Extension', value: 1
+                                          Button, 0x116e21400, {{32.0, 371.7}, {119.3, 20.3}}, identifier: 'Allow Extension', label: 'Allow Extension'
+                                          Switch, 0x116e21540, {{297.0, 368.0}, {63.0, 28.0}}, value: 1
+                                        Switch, 0x116e21a40, {{32.0, 421.0}, {326.0, 28.0}}, identifier: 'Allow in Private Browsing', label: 'Allow in Private Browsing', value: 0
+                                          Button, 0x116e21b80, {{32.0, 424.7}, {189.7, 20.3}}, identifier: 'Allow in Private Browsing', label: 'Allow in Private Browsing'
+                                          Switch, 0x116e21cc0, {{297.0, 421.0}, {63.0, 28.0}}, value: 0
+                                        Button, 0x116e22440, {{32.0, 512.7}, {63.0, 20.3}}, identifier: 'Settings', label: 'Settings'
+                                    StaticText, 0x116e22e40, {{32.0, 619.7}, {326.0, 20.3}}, label: 'Webpage Contents and Browsing History'
+                                    StaticText, 0x116e22f80, {{32.0, 642.0}, {326.0, 109.3}}, label: 'Can read and alter sensitive information on webpages, including passwords, phone numbers, and credit cards, and see your browsing history on the current tab’s webpage when you use the extension.'
+                                        Button, 0x116e23700, {{32.0, 782.7}, {307.7, 20.3}}, identifier: 'All Websites', label: 'All Websites, Ask'
+                                          StaticText, 0x116e23840, {{32.0, 782.7}, {93.3, 20.3}}, label: 'All Websites'
+                                          StaticText, 0x116e23980, {{311.3, 782.7}, {28.3, 20.3}}, label: 'Ask'
+                                    Button, 0x116e23e80, {{347.7, 785.7}, {10.3, 14.0}}, label: 'chevron', Disabled
+    t =   202.92s Checking existence of `"All Websites" StaticText`
+    t =   202.99s Checking existence of `"All Websites" Button`
+    t =   203.11s Find the "All Websites" Button
+    t =   203.29s Find the "All Websites" Button
+    t =   203.53s Find the Application 'com.apple.Preferences'
+    t =   203.57s Tap "All Websites" Button
+    t =   203.57s     Wait for com.apple.Preferences to idle
+    t =   203.59s     Find the "All Websites" Button
+    t =   203.85s     Check for interrupting elements affecting "All Websites" Button
+    t =   204.04s     Synthesize event
+    t =   204.61s     Wait for com.apple.Preferences to idle
+    t =   209.11s Requesting snapshot of accessibility hierarchy for app with pid 17738
+    t =   209.86s Requesting snapshot of accessibility hierarchy for app with pid 17738
+PUFIK-UI all-websites:
+                        Button, 0x116eb5e00, {{16.0, 47.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Pufik Block'
+                        StaticText, 0x116eb5cc0, {{146.0, 58.7}, {98.0, 20.7}}, label: 'All Websites'
+                                        StaticText, 0x116eb6580, {{32.0, 135.0}, {28.3, 20.3}}, label: 'Ask'
+                                    Button, 0x116eb7e80, {{336.5, 136.3}, {19.0, 17.3}}, label: 'checkmark', Disabled
+                                        StaticText, 0x116eb4000, {{32.0, 188.0}, {39.3, 20.3}}, label: 'Deny'
+                                        StaticText, 0x116eb7480, {{32.0, 241.0}, {41.0, 20.3}}, label: 'Allow'
+    t =   209.95s Checking existence of `"Allow" Button`
+    t =   210.01s Checking existence of `"Allow" StaticText`
+    t =   210.12s Find the "Allow" StaticText
+    t =   210.20s Find the "Allow" StaticText
+    t =   210.26s Find the Application 'com.apple.Preferences'
+    t =   210.32s Tap "Allow" StaticText
+    t =   210.32s     Wait for com.apple.Preferences to idle
+    t =   210.33s     Find the "Allow" StaticText
+    t =   210.36s     Check for interrupting elements affecting "Allow" StaticText
+    t =   210.42s     Synthesize event
+    t =   210.73s     Wait for com.apple.Preferences to idle
+    t =   218.22s Requesting snapshot of accessibility hierarchy for app with pid 17738
+    t =   224.03s Requesting snapshot of accessibility hierarchy for app with pid 17738
+PUFIK-UI allowed:
+                        Button, 0x116e2bd40, {{16.0, 47.0}, {44.0, 44.0}}, identifier: 'BackButton', label: 'Pufik Block'
+                        StaticText, 0x116e2bc00, {{146.0, 58.7}, {98.0, 20.7}}, label: 'All Websites'
+                                        Button, 0x116e28f00, {{32.0, 135.0}, {28.3, 20.3}}, identifier: '0', label: 'Ask'
+                                        StaticText, 0x116e28500, {{32.0, 188.0}, {39.3, 20.3}}, label: 'Deny'
+                                        Button, 0x116e29b80, {{32.0, 241.0}, {41.0, 20.3}}, identifier: '1', label: 'Allow'
+                                    Button, 0x116e2a580, {{336.5, 242.3}, {19.0, 17.3}}, label: 'checkmark', Disabled
+    t =   225.05s Checking existence of `Alert (First Match)`
+    t =   225.21s Terminate com.apple.mobilesafari:13781
+    t =   256.39s Open com.apple.mobilesafari
+    t =   256.39s     Launch com.apple.mobilesafari
+    t =   276.65s         Setting up automation session
+    t =   276.86s         Wait for com.apple.mobilesafari to idle
+2026-12-27 12:54:46.761940+0000 UITests-Runner[13317:42988] [connection] nw_socket_handle_socket_event [C3.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 12:54:46.762250+0000 UITests-Runner[13317:42988] [connection] nw_endpoint_flow_failed_with_error [C3.1.1 ::1.8000 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =   293.00s Open com.apple.mobilesafari with URL http://localhost:8000/open
+    t =   293.00s     Launch com.apple.mobilesafari
+    t =   293.29s         Setting up automation session
+    t =   293.29s         Wait for com.apple.mobilesafari to idle
+    t =   308.46s Tap Application 'com.apple.mobilesafari'[0.50, 0.45]
+    t =   308.47s     Wait for com.apple.mobilesafari to idle
+    t =   308.48s     Find the Application 'com.apple.mobilesafari'
+    t =   308.78s     Check for interrupting elements affecting "Safari" Application
+    t =   308.87s     Synthesize event
+    t =   308.88s         Find the Application 'com.apple.mobilesafari'
+    t =   308.90s         Find the Application 'com.apple.mobilesafari'
+    t =   308.93s         Find the Application 'com.apple.mobilesafari'
+    t =   309.28s     Wait for com.apple.mobilesafari to idle
+2026-12-27 12:55:08.241860+0000 UITests-Runner[13317:62547] [connection] nw_socket_handle_socket_event [C4.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 12:55:08.243110+0000 UITests-Runner[13317:62547] [connection] nw_endpoint_flow_failed_with_error [C4.1.1 ::1.8000 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+PUFIK /open: ["localhost/open","localhost/album"]
+    t =   314.73s Open com.apple.mobilesafari with URL http://localhost:8000/layer
+    t =   314.73s     Launch com.apple.mobilesafari
+    t =   314.95s         Setting up automation session
+    t =   314.95s         Wait for com.apple.mobilesafari to idle
+    t =   320.56s Tap Application 'com.apple.mobilesafari'[0.50, 0.45]
+    t =   320.57s     Wait for com.apple.mobilesafari to idle
+    t =   320.57s     Find the Application 'com.apple.mobilesafari'
+    t =   320.68s     Check for interrupting elements affecting "Safari" Application
+    t =   320.72s     Synthesize event
+    t =   320.73s         Find the Application 'com.apple.mobilesafari'
+    t =   320.76s         Find the Application 'com.apple.mobilesafari'
+    t =   320.79s         Find the Application 'com.apple.mobilesafari'
+    t =   321.18s     Wait for com.apple.mobilesafari to idle
+2026-12-27 12:55:19.351500+0000 UITests-Runner[13317:62747] [connection] nw_socket_handle_socket_event [C5.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 12:55:19.351965+0000 UITests-Runner[13317:62747] [connection] nw_endpoint_flow_failed_with_error [C5.1.1 ::1.8000 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+PUFIK /layer: ["localhost/layer","localhost/album"]
+    t =   325.69s Open com.apple.mobilesafari with URL http://localhost:8000/script-layer
+    t =   325.69s     Launch com.apple.mobilesafari
+    t =   325.74s         Setting up automation session
+    t =   325.78s         Wait for com.apple.mobilesafari to idle
+    t =   331.50s Tap Application 'com.apple.mobilesafari'[0.50, 0.45]
+    t =   331.50s     Wait for com.apple.mobilesafari to idle
+    t =   331.50s     Find the Application 'com.apple.mobilesafari'
+    t =   331.54s     Check for interrupting elements affecting "Safari" Application
+    t =   331.61s     Synthesize event
+    t =   331.62s         Find the Application 'com.apple.mobilesafari'
+    t =   331.64s         Find the Application 'com.apple.mobilesafari'
+    t =   331.68s         Find the Application 'com.apple.mobilesafari'
+    t =   332.01s     Wait for com.apple.mobilesafari to idle
+2026-12-27 12:55:30.571037+0000 UITests-Runner[13317:62547] [connection] nw_socket_handle_socket_event [C6.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 12:55:30.571373+0000 UITests-Runner[13317:62547] [connection] nw_endpoint_flow_failed_with_error [C6.1.1 ::1.8000 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+PUFIK /script-layer: ["localhost/script-layer","localhost/album"]
+    t =   336.88s Open com.apple.mobilesafari with URL http://localhost:8000/borrowed
+    t =   336.88s     Launch com.apple.mobilesafari
+    t =   337.39s         Setting up automation session
+    t =   337.39s         Wait for com.apple.mobilesafari to idle
+    t =   343.74s Tap Application 'com.apple.mobilesafari'[0.50, 0.45]
+    t =   343.74s     Wait for com.apple.mobilesafari to idle
+    t =   343.75s     Find the Application 'com.apple.mobilesafari'
+    t =   343.80s     Check for interrupting elements affecting "Safari" Application
+    t =   343.83s     Synthesize event
+    t =   343.84s         Find the Application 'com.apple.mobilesafari'
+    t =   343.86s         Find the Application 'com.apple.mobilesafari'
+    t =   343.88s         Find the Application 'com.apple.mobilesafari'
+    t =   344.30s     Wait for com.apple.mobilesafari to idle
+2026-12-27 12:55:43.779709+0000 UITests-Runner[13317:61945] [connection] nw_socket_handle_socket_event [C7.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 12:55:43.780308+0000 UITests-Runner[13317:61945] [connection] nw_endpoint_flow_failed_with_error [C7.1.1 ::1.8000 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+PUFIK /borrowed: ["localhost/borrowed","localhost/album"]
+    t =   350.29s Open com.apple.mobilesafari with URL http://localhost:8000/under
+    t =   350.29s     Launch com.apple.mobilesafari
+    t =   350.40s         Setting up automation session
+    t =   350.40s         Wait for com.apple.mobilesafari to idle
+    t =   357.29s Tap Application 'com.apple.mobilesafari'[0.50, 0.45]
+    t =   357.29s     Wait for com.apple.mobilesafari to idle
+    t =   357.29s     Find the Application 'com.apple.mobilesafari'
+    t =   357.32s     Check for interrupting elements affecting "Safari" Application
+    t =   357.35s     Synthesize event
+    t =   357.36s         Find the Application 'com.apple.mobilesafari'
+    t =   357.37s         Find the Application 'com.apple.mobilesafari'
+    t =   357.40s         Find the Application 'com.apple.mobilesafari'
+    t =   357.70s     Wait for com.apple.mobilesafari to idle
+2026-12-27 12:55:56.824934+0000 UITests-Runner[13317:63239] [connection] nw_socket_handle_socket_event [C8.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 12:55:56.825192+0000 UITests-Runner[13317:63239] [connection] nw_endpoint_flow_failed_with_error [C8.1.1 ::1.8000 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+PUFIK /under: ["localhost/under","localhost/album"]
+    t =   363.17s Open com.apple.mobilesafari with URL http://localhost:8000/button
+    t =   363.17s     Launch com.apple.mobilesafari
+    t =   363.19s         Setting up automation session
+    t =   363.19s         Wait for com.apple.mobilesafari to idle
+    t =   369.12s Tap Application 'com.apple.mobilesafari'[0.50, 0.45]
+    t =   369.12s     Wait for com.apple.mobilesafari to idle
+    t =   369.13s     Find the Application 'com.apple.mobilesafari'
+    t =   369.16s     Check for interrupting elements affecting "Safari" Application
+    t =   369.19s     Synthesize event
+    t =   369.20s         Find the Application 'com.apple.mobilesafari'
+    t =   369.22s         Find the Application 'com.apple.mobilesafari'
+    t =   369.25s         Find the Application 'com.apple.mobilesafari'
+    t =   369.57s     Wait for com.apple.mobilesafari to idle
+2026-12-27 12:56:08.083327+0000 UITests-Runner[13317:65569] [connection] nw_socket_handle_socket_event [C9.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 12:56:08.084144+0000 UITests-Runner[13317:65569] [connection] nw_endpoint_flow_failed_with_error [C9.1.1 ::1.8000 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+PUFIK /button: ["localhost/button"]
+    t =   374.43s Open com.apple.mobilesafari with URL http://localhost:8000/lists
+    t =   374.43s     Launch com.apple.mobilesafari
+    t =   374.58s         Setting up automation session
+    t =   374.58s         Wait for com.apple.mobilesafari to idle
+2026-12-27 12:56:22.477805+0000 UITests-Runner[13317:63239] [connection] nw_socket_handle_socket_event [C10.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 12:56:22.478047+0000 UITests-Runner[13317:63239] [connection] nw_endpoint_flow_failed_with_error [C10.1.1 ::1.8000 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+PUFIK /lists: ["localhost/lists","localhost/report?hidden=true&script=false"]
+    t =   388.85s Open com.frezj.pufikblock
+    t =   388.85s     Activate com.frezj.pufikblock
+    t =   389.87s         Wait for com.frezj.pufikblock to idle
+    t =   394.10s Tear Down
+    t =   394.51s Checking for crash reports corresponding to unexpected termination of com.apple.Preferences
+Test Case '-[UITests.UITests testSafari]' failed (414.524 seconds).
+Test Suite 'UITests' failed at 2026-12-27 12:56:48.393.
+	 Executed 1 test, with 1 failure (0 unexpected) in 414.524 (414.528) seconds
+Test Suite 'UITests.xctest' failed at 2026-12-27 12:56:48.394.
+	 Executed 1 test, with 1 failure (0 unexpected) in 414.524 (414.529) seconds
+Test Suite 'All tests' failed at 2026-12-27 12:56:48.395.
+	 Executed 1 test, with 1 failure (0 unexpected) in 414.524 (414.531) seconds
+2026-12-27 12:57:25.934 xcodebuild[2570:11478] [MT] IDETestOperationsObserverDebug: 842.901 elapsed -- Testing started completed.
+2026-12-27 12:57:25.935 xcodebuild[2570:11478] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-12-27 12:57:25.935 xcodebuild[2570:11478] [MT] IDETestOperationsObserverDebug: 842.901 sec, +842.901 sec -- end
+
+Test session results, code coverage, and logs:
+	/Users/runner/work/PufikBlock/PufikBlock/build/derived/Logs/Test/Test-PufikBlock-2026.12.27_12-43-18-+0000.xcresult
+
+Failing tests:
+	UITests.testSafari()
+
+** TEST EXECUTE FAILED **
+
+Testing started
