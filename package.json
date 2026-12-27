@@ -1,0 +1,13 @@
+{
+  "name": "pufik-block",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0",
+  "scripts": {
+    "build": "node scripts/build-extension.mjs",
+    "test": "node tests/run.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}
