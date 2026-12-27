@@ -119,8 +119,10 @@ final class UITests: XCTestCase {
         safari.launch()
         sleep(5)
         dismissSafariTips()
-        // Without the extension the trick must work, or the test means nothing
-        XCTAssertTrue(visit("/layer").contains("127.0.0.1/ad?layer"), "the attack itself is broken")
+        // Without the extension the trick must work, or the test means nothing.
+        // Safari may show a tip on the first page, and the tap goes to it.
+        let works = (1...3).contains { _ in visit("/layer").contains("127.0.0.1/ad?layer") }
+        XCTAssertTrue(works, "the attack itself is broken")
 
         turnOn()
         safari.terminate()
