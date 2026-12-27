@@ -38,7 +38,9 @@ The app is not in the App Store. I sign it with my own Apple ID through
 2. Click the iPhone, choose **Source**, type `frezj/PufikBlock` and press **Fetch**.
 3. Press **Install**. Keep the extension, do not turn on "Remove extensions".
 4. Open Pufik Block on the iPhone and press **Open Safari settings**.
-5. Turn on Pufik Block, then choose **All Websites** and **Allow**.
+5. Turn on Pufik Block. Turn on **Allow in Private Browsing** too if you need it there.
+6. On the same page open **All Websites** and choose **Allow**. The tab guard does not work without
+   this.
 
 With a free Apple ID the signature lasts 7 days, atvloadly renews it. The iPhone has to be unlocked
 and in Wi-Fi at that moment.
@@ -88,7 +90,9 @@ Pufik Block делает наоборот. Новая вкладка откро�
 2. Нажмите на iPhone, выберите **Источник**, впишите `frezj/PufikBlock` и нажмите **Загрузить**.
 3. Нажмите **Установить**. «Удалить расширения» не включайте.
 4. Откройте Pufik Block на iPhone и нажмите **Открыть настройки Safari**.
-5. Включите Pufik Block, потом выберите **Все веб-сайты** и **Разрешить**.
+5. Включите Pufik Block. Если нужен в приватных вкладках, включите и это, строкой ниже.
+6. На той же странице откройте **Все веб-сайты** и выберите **Разрешить**. Без этого защита от
+   вкладок не работает.
 
 С бесплатным Apple ID подпись живёт 7 дней, atvloadly её продлевает. iPhone в это время должен быть
 разблокирован и подключён к Wi-Fi.
@@ -105,9 +109,12 @@ Pufik Block делает наоборот. Новая вкладка откро�
 - `scripts/build-extension.mjs` downloads uBlock Origin Lite and puts the guard in.
 - `scripts/build-app.sh` makes an unsigned `.ipa` on a Mac.
 
-`npm install && npx playwright install webkit && npm test` runs the guard in WebKit against more than
-40 ad tricks and about 20 normal pages. Every trick is first checked without the guard to be sure
+`npm install && npx playwright install webkit && npm test` runs the guard in WebKit against almost 50
+ad tricks and more than 20 normal pages. Every trick is first checked without the guard to be sure
 that it really opens an ad.
+
+`node tests/real-sites.mjs` opens popular sites and lists the links that the guard would take for
+hidden ads.
 
 The build also starts real Safari in the iPhone simulator, turns the extension on in Settings and
 taps through the same tricks.
