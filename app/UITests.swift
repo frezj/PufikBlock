@@ -60,10 +60,11 @@ final class UITests: XCTestCase {
         print("PUFIK-UI \(name):\n" + lines.joined(separator: "\n"))
     }
 
-    private func press(_ name: String, swipes: Int = 15) -> Bool {
+    // The bottom of the main settings page is covered by the search field
+    private func press(_ name: String, swipes: Int = 15, margin: CGFloat = 110) -> Bool {
         for _ in 0...swipes {
             for item in [settings.buttons[name].firstMatch, settings.staticTexts[name].firstMatch]
-            where item.exists && item.isHittable && item.frame.maxY < settings.frame.height - 110 {
+            where item.exists && item.isHittable && item.frame.maxY < settings.frame.height - margin {
                 item.tap()
                 sleep(4)
                 return true
@@ -103,11 +104,15 @@ final class UITests: XCTestCase {
         }
         dump("enabled")
         let row = settings.staticTexts["All Websites"].exists ? "All Websites" : "Other Websites"
-        if press(row, swipes: 3) {
+        if press(row, swipes: 3, margin: 30) {
             dump("all-websites")
-            _ = press("Allow", swipes: 0)
+            XCTAssertTrue(press("Allow", swipes: 0, margin: 30), "no Allow option")
+            dump("allowed")
+            let alert = settings.alerts.firstMatch
+            if alert.exists { alert.buttons.element(boundBy: alert.buttons.count - 1).tap(); sleep(3); dump("confirmed") }
+        } else {
+            XCTFail("no website permission")
         }
-        dump("allowed")
     }
 
     func testSafari() {
