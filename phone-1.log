@@ -1,0 +1,57 @@
+Command line invocation:
+    /Applications/Xcode_26.6.app/Contents/Developer/usr/bin/xcodebuild test-without-building -project app/PufikBlock.xcodeproj -scheme PufikBlock -destination "platform=iOS Simulator,name=iPhone 17e,OS=latest" -derivedDataPath build/derived
+
+2026-12-27 12:34:29.155318+0000 UITests-Runner[25753:70119] [Default] Running tests...
+    t =      nans Interface orientation changed to Portrait
+Test Suite 'All tests' started at 2026-12-27 12:35:41.767.
+Test Suite 'UITests.xctest' started at 2026-12-27 12:35:41.770.
+Test Suite 'UITests' started at 2026-12-27 12:35:41.771.
+Test Case '-[UITests.UITests testSafari]' started.
+    t =     0.01s Start Test at 2026-12-27 12:35:41.778
+    t =     1.45s Set Up
+    t =     1.45s Open com.apple.mobilesafari
+    t =     1.45s     Launch com.apple.mobilesafari
+    t =    20.75s         Setting up automation session
+    t =    20.85s         Wait for com.apple.mobilesafari to idle
+    t =    28.80s Checking existence of `"Continue" Button`
+    t =    29.12s Checking existence of `"Not Now" Button`
+    t =    29.25s Checking existence of `"Close" Button`
+    t =    29.52s Checking existence of `"Done" Button`
+2026-12-27 12:36:11.705612+0000 UITests-Runner[25753:72459] [connection] nw_socket_handle_socket_event [C1.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 12:36:11.707312+0000 UITests-Runner[25753:72459] [connection] nw_endpoint_flow_failed_with_error [C1.1.1 ::1.8000 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+    t =    31.20s Open com.apple.mobilesafari with URL http://localhost:8000/layer
+    t =    31.20s     Launch com.apple.mobilesafari
+    t =    31.27s         Setting up automation session
+    t =    31.27s         Wait for com.apple.mobilesafari to idle
+    t =    47.28s Tap Application 'com.apple.mobilesafari'[0.50, 0.45]
+    t =    47.28s     Wait for com.apple.mobilesafari to idle
+    t =    62.27s     Find the Application 'com.apple.mobilesafari'
+    t =    63.28s     Check for interrupting elements affecting "Safari" Application
+    t =    63.65s     Synthesize event
+    t =    63.68s         Find the Application 'com.apple.mobilesafari'
+    t =    64.01s         Find the Application 'com.apple.mobilesafari'
+    t =    64.13s         Find the Application 'com.apple.mobilesafari'
+    t =    65.13s     Wait for com.apple.mobilesafari to idle
+2026-12-27 12:36:51.104109+0000 UITests-Runner[25753:72464] [connection] nw_socket_handle_socket_event [C2.1.1:2] Socket SO_ERROR [61: Connection refused]
+2026-12-27 12:36:51.104552+0000 UITests-Runner[25753:72464] [connection] nw_endpoint_flow_failed_with_error [C2.1.1 ::1.8000 in_progress socket-flow (satisfied (Path is satisfied), interface: lo0)] already failing, returning
+PUFIK /layer: ["localhost/layer"]
+/Users/runner/work/PufikBlock/PufikBlock/app/UITests.swift:118: error: -[UITests.UITests testSafari] : XCTAssertTrue failed - the attack itself is broken
+    t =    73.26s Open com.frezj.pufikblock
+    t =    73.27s     Launch com.frezj.pufikblock
+2026-12-27 12:37:12.705 xcodebuild[22823:59706] [MT] IDELaunchParametersSnapshot: The operation couldn’t be completed. (DebuggerLLDB.DebuggerVersionStore.StoreError error 0.)
+2026-12-27 12:37:12.706 xcodebuild[22823:59706] [MT] IDELaunchParametersSnapshot: no debugger version
+    t =   101.66s         Setting up automation session
+    t =   107.72s         Wait for com.frezj.pufikblock to idle
+    t =   114.56s Tap "open-settings" Button
+    t =   114.56s     Wait for com.frezj.pufikblock to idle
+    t =   114.60s     Find the "open-settings" Button
+    t =   114.94s     Check for interrupting elements affecting "open-settings" Button
+    t =   115.13s     Synthesize event
+    t =   115.49s     Wait for com.frezj.pufikblock to idle
+    t =   115.64s Wait for com.apple.Preferences to become Running Foreground
+    t =   116.65s Waiting 30.0s for Switch (First Match) to exist
+    t =   117.67s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   117.67s         Checking existence of `Switch (First Match)`
+    t =   122.99s         Capturing element debug description
+    t =   123.72s     Checking `Expect predicate `existsNoRetry == 1` for object Switch (First Match)`
+    t =   123.72s         Checking existence of `Switch (First Match)`
