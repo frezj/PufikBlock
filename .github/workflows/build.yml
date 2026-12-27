@@ -40,7 +40,6 @@ jobs:
 
   app:
     name: iPhone app
-    needs: guard
     runs-on: ${{ inputs.runner || 'macos-26-intel' }}
     timeout-minutes: 90
     steps:
@@ -56,7 +55,9 @@ jobs:
       - uses: actions/upload-artifact@v5
         with:
           name: pufik-block-ios
-          path: build/pufik-block-ios.ipa
+          path: |
+            build/pufik-block-ios.ipa
+            build/version.txt
 
       - name: Safari in the simulator
         id: phone
@@ -70,7 +71,7 @@ jobs:
             -project app/PufikBlock.xcodeproj -scheme PufikBlock \
             -destination "platform=iOS Simulator,name=$name,OS=latest" \
             -derivedDataPath build/derived 2>&1 | grep -vE '^(    (export|cd|builtin)|$)' > build/phone.log
-          grep -E 'PUFIK|error:|Test Case|\*\* TEST' build/phone.log | cut -c1-400
+          grep -E 'PUFIK |error:|Test Case|\*\* TEST' build/phone.log | cut -c1-400
 
       - name: Pictures
         if: always()
@@ -83,14 +84,22 @@ jobs:
           git -c user.name=ci -c user.email=ci@localhost commit -qm "run $GITHUB_RUN_NUMBER"
           git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" ci-out
 
-      - name: Release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          version=$(cat build/version.txt)
+  release:
+    name: Release
+    needs: [guard, app]
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v6
+        with:
+          name: pufik-block-ios
+      - run: |
+          version=$(cat version.txt)
           if gh release view "$version" >/dev/null 2>&1; then
-            gh release upload "$version" build/pufik-block-ios.ipa --clobber
+            gh release upload "$version" pufik-block-ios.ipa --clobber
           else
-            gh release create "$version" build/pufik-block-ios.ipa --title "Pufik Block $version" \
+            gh release create "$version" pufik-block-ios.ipa --title "Pufik Block $version" \
               --notes "Filter lists from uBlock Origin Lite. How to install: see the README."
           fi
