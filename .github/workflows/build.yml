@@ -69,7 +69,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [macos-26, macos-26-intel]
+        runner: [macos-26]
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
     env:
@@ -125,8 +125,9 @@ jobs:
           name: pufik-block-ios
       - run: |
           version=$(cat version.txt)
+          # A release never changes. For new code raise "revision" in upstream.json
           if gh release view "$version" >/dev/null 2>&1; then
-            gh release upload "$version" pufik-block-ios.ipa --clobber
+            echo "$version is already out"
           else
             gh release create "$version" pufik-block-ios.ipa --title "Pufik Block $version" \
               --notes "Filter lists from uBlock Origin Lite. How to install: see the README."
