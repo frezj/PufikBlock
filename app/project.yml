@@ -1,0 +1,87 @@
+# XcodeGen project. scripts/build-app.sh turns it into PufikBlock.xcodeproj.
+name: PufikBlock
+options:
+  bundleIdPrefix: com.frezj
+  deploymentTarget:
+    iOS: "18.6"
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: ${VERSION}
+    CURRENT_PROJECT_VERSION: ${BUILD}
+    TARGETED_DEVICE_FAMILY: "1,2"
+    CODE_SIGN_STYLE: Manual
+targets:
+  PufikBlock:
+    type: application
+    platform: iOS
+    sources:
+      - App.swift
+      - ../build/Assets.xcassets
+    dependencies:
+      - target: Extension
+    info:
+      path: ../build/App-Info.plist
+      properties:
+        CFBundleDisplayName: Pufik Block
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, ru, sr]
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.frezj.pufikblock
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  Extension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - ExtensionHandler.swift
+    postBuildScripts:
+      # The extension is a folder tree, copy it as is
+      - name: Copy web extension
+        script: ditto "$SRCROOT/../build/extension" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH"
+        basedOnDependencyAnalysis: false
+    info:
+      path: ../build/Extension-Info.plist
+      properties:
+        CFBundleDisplayName: Pufik Block
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.Safari.web-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ExtensionHandler
+    settings:
+      base:
+        PRODUCT_NAME: PufikBlockExtension
+        PRODUCT_BUNDLE_IDENTIFIER: com.frezj.pufikblock.extension
+        ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+        SKIP_INSTALL: "YES"
+  UITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - UITests.swift
+    dependencies:
+      - target: PufikBlock
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.frezj.pufikblock.uitests
+        GENERATE_INFOPLIST_FILE: "YES"
+schemes:
+  PufikBlock:
+    build:
+      targets:
+        PufikBlock: all
+        UITests: [test]
+    test:
+      targets: [UITests]
