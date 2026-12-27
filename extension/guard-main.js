@@ -121,10 +121,13 @@ say('pufik-hello', channel);
 /******************************************************************************/
 // What did the user touch?
 
+// By name, not by instanceof: an element made in a frame has other classes
 const hrefOf = el => {
-    if ( el instanceof HTMLAnchorElement ) { return apply(aHref, el, []); }
-    if ( el instanceof HTMLAreaElement ) { return apply(areaHref, el, []); }
-    if ( el instanceof SVGAElement ) { return el.href.baseVal; }
+    try {
+        if ( el.localName === 'area' ) { return apply(areaHref, el, []); }
+        if ( el.localName !== 'a' ) { return ''; }
+        return typeof el.href === 'string' ? apply(aHref, el, []) : el.href.baseVal;
+    } catch { }
     return '';
 };
 
@@ -224,6 +227,31 @@ const isGhostLayer = el => {
         el.textContent.trim() === '' && el.querySelector(MEDIA) === null;
 };
 
+const alphaOf = color => {
+    const m = /^rgba\(.*,\s*([\d.]+)\)$/.exec(color);
+    return m ? parseFloat(m[1]) : color === 'transparent' ? 0 : 1;
+};
+
+// Icons are often drawn with a font, a mask or a background
+const isPainted = el => {
+    for ( const e of [ el, ...Array.from(el.querySelectorAll('*')).slice(0, 20) ] ) {
+        if ( e.localName.includes('-') ) { return true; }
+        for ( const pseudo of [ null, '::before', '::after' ] ) {
+            const style = nStyle(e, pseudo);
+            const { content } = style;
+            if ( pseudo !== null ) {
+                if ( content === 'none' || content === 'normal' ) { continue; }
+                if ( content !== '""' && content !== "''" ) { return true; }
+            }
+            if ( style.backgroundImage !== 'none' ) { return true; }
+            if ( (style.maskImage || style.webkitMaskImage || 'none') !== 'none' ) { return true; }
+            if ( alphaOf(style.backgroundColor) > 0.05 ) { return true; }
+            if ( parseFloat(style.borderTopWidth) > 0 && alphaOf(style.borderTopColor) > 0.05 ) { return true; }
+        }
+    }
+    return false;
+};
+
 // A link you cannot see, put where you are going to tap
 const isGhostLink = link => {
     if ( link.real === false || link.site === here() ) { return false; }
@@ -234,9 +262,9 @@ const isGhostLink = link => {
     if ( covers > 0.6 && (style.position === 'fixed' || style.position === 'absolute') ) {
         return true;
     }
+    if ( el instanceof SVGElement ) { return false; }
     if ( el.textContent.trim() !== '' ) { return false; }
-    if ( el.querySelector(MEDIA) !== null ) { return false; }
-    if ( style.backgroundImage !== 'none' ) { return false; }
+    if ( el.querySelector(MEDIA) !== null || isPainted(el) ) { return false; }
     if ( el.getAttribute('aria-label') || el.getAttribute('title') ) { return covers > 0.3; }
     return true;
 };
@@ -265,10 +293,6 @@ const onTouch = ev => {
     if ( ev.type !== 'pointerdown' && ev.type !== 'keydown' && fresh ) { return; }
     startGesture(ev);
 };
-for ( const type of [ 'pointerdown', 'touchstart', 'mousedown', 'keydown' ] ) {
-    on(W, type, onTouch, { capture: true, passive: true });
-}
-
 const activeGesture = ( ) =>
     gesture !== null && nNow() - gesture.t < GESTURE_TTL ? gesture : null;
 
@@ -288,7 +312,7 @@ const judgeTab = url => {
         if ( samePlace(url, g.link.url) ) { return ALLOW; }
         return site === g.link.site && site !== here() ? ALLOW : BLOCK;
     }
-    return site === here() ? ALLOW : BLOCK;
+    return site === here() && shady === false ? ALLOW : BLOCK;
 };
 
 const judgeMove = url => {
@@ -527,8 +551,10 @@ const submittedByScript = form => {
     return true;
 };
 
-const isLinkElement = el =>
-    el instanceof HTMLAnchorElement || el instanceof HTMLAreaElement;
+const isLinkElement = el => el?.localName === 'a' || el?.localName === 'area';
+
+// Links inside this page are checked in onClick(), these never get there
+const isOutside = el => el.isConnected === false || el.ownerDocument !== D;
 
 /******************************************************************************/
 // The same functions exist in every frame, and popunder scripts borrow them
@@ -552,11 +578,11 @@ const harden = win => {
         wrap(win, 'open', (native, self, args) =>
             guardedOpen(native, self ?? win, args));
         wrap(win.HTMLElement.prototype, 'click', (native, self, args) => {
-            if ( isLinkElement(self) && self.isConnected === false && pressedByScript(self) ) { return; }
+            if ( isLinkElement(self) && isOutside(self) && pressedByScript(self) ) { return; }
             return apply(native, self, args);
         });
         wrap(win.EventTarget.prototype, 'dispatchEvent', (native, self, args) => {
-            if ( args[0]?.type === 'click' && isLinkElement(self) && self.isConnected === false ) {
+            if ( args[0]?.type === 'click' && isLinkElement(self) && isOutside(self) ) {
                 if ( pressedByScript(self) ) { return true; }
             }
             return apply(native, self, args);
@@ -627,12 +653,22 @@ for ( const [ name, toWindow ] of [
 /******************************************************************************/
 // Clicks on links
 
+// A submit button of an ad form works like a link too
+const isGhostButton = el => {
+    if ( el?.localName !== 'button' && el?.localName !== 'input' ) { return false; }
+    if ( el.form == null || /^(submit|image)$/.test(el.type) === false ) { return false; }
+    const url = parse(apply(fAction, el.form, []));
+    if ( url === undefined || isWeb(url) === false ) { return false; }
+    if ( siteOf(url.hostname) === here() ) { return false; }
+    return isInvisible(el) || isGhostLayer(el);
+};
+
 const refuse = ev => {
     apply(nPrevent, ev, []);
     apply(nStop, ev, []);
 };
 
-on(W, 'click', ev => {
+const onClick = ev => {
     if ( off || replaying ) { return; }
     const link = linkFrom(pathOf(ev, ev.clientX, ev.clientY));
 
@@ -648,6 +684,14 @@ on(W, 'click', ev => {
     g.t = nNow();
     g.clicked = true;
     nSetTimeout(( ) => { g.prevented = ev.defaultPrevented; }, 0);
+
+    if ( isGhostButton(g.target) ) {
+        refuse(ev);
+        shady = true;
+        report('tab', parse(apply(fAction, g.target.form, [])));
+        clickThrough(g.target, ev.clientX, ev.clientY);
+        return;
+    }
 
     if ( link === undefined ) { return; }
 
@@ -689,7 +733,7 @@ on(W, 'click', ev => {
     };
     on(link.el, 'click', last, { once: true });
     on(W, 'click', last, { once: true });
-});
+};
 
 /******************************************************************************/
 // The page itself runs away to an ad
@@ -708,18 +752,39 @@ const watchMoves = (win, check) => {
     }, true ]);
 };
 
-if ( isTop ) {
-    on(W, 'popstate', ev => { if ( ev.isTrusted ) { lastPop = nNow(); } });
-    watchMoves(W, url => {
-        if ( off || url.href === passURL ) { return false; }
-        const g = activeGesture();
-        if ( isWeb(url) === false ) {
-            if ( APPS.test(url.href) === false ) { return false; }
-            return g === null || g.interactive === false;
-        }
-        if ( judgeMove(url) === ALLOW ) { return false; }
-        blocked('move', url);
-        return true;
+const onPop = ev => { if ( ev.isTrusted ) { lastPop = nNow(); } };
+
+const onMove = url => {
+    if ( off || url.href === passURL ) { return false; }
+    const g = activeGesture();
+    if ( isWeb(url) === false ) {
+        if ( APPS.test(url.href) === false ) { return false; }
+        return g === null || g.interactive === false;
+    }
+    if ( judgeMove(url) === ALLOW ) { return false; }
+    blocked('move', url);
+    return true;
+};
+if ( isTop ) { watchMoves(W, onMove); }
+
+/******************************************************************************/
+// document.open() wipes all listeners of the page, ours included. Adding the
+// same listener twice changes nothing, so just add them again.
+
+const listen = ( ) => {
+    for ( const type of [ 'pointerdown', 'touchstart', 'mousedown', 'keydown' ] ) {
+        on(W, type, onTouch, { capture: true, passive: true });
+    }
+    on(W, 'click', onClick);
+    if ( isTop ) { on(W, 'popstate', onPop); }
+};
+listen();
+
+for ( const name of [ 'open', 'write', 'writeln' ] ) {
+    wrap(Document.prototype, name, (native, self, args) => {
+        const r = apply(native, self, args);
+        if ( self === D ) { listen(); afterInsert(); }
+        return r;
     });
 }
 
