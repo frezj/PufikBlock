@@ -101,16 +101,13 @@ jobs:
             grep -q 'Timed out while loading Accessibility' "build/phone-$i.log" || break
           done
           [ "$result" = ok ]
-      - name: Pictures
+      - uses: actions/upload-artifact@v5
         if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p /tmp/pufik-shots && cd /tmp/pufik-shots
-          cp "$GITHUB_WORKSPACE"/build/*.log . || true
-          git init -q -b ci-out && git add -A
-          git -c user.name=ci -c user.email=ci@localhost commit -qm "run $GITHUB_RUN_NUMBER"
-          git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" "ci-out:ci-${{ matrix.runner }}"
+        with:
+          name: safari-pictures
+          path: |
+            /tmp/pufik-shots
+            build/phone-*.log
 
   release:
     name: Release
