@@ -307,7 +307,11 @@ const judgeMove = url => {
 // button and nothing else has happened.
 const report = (kind, url) => {
     const g = activeGesture();
-    say(`${channel}-out`, nStringify({ kind: 'count', host: url.hostname }));
+    // Scripts try several times per tap, count it once
+    if ( g === null || g.counted !== true ) {
+        if ( g !== null ) { g.counted = true; }
+        say(`${channel}-out`, nStringify({ kind: 'count', host: url.hostname }));
+    }
     nSetTimeout(( ) => {
         const lost = kind === 'move' ||
             g !== null && g.opened === 0 && g.interactive &&
