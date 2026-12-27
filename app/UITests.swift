@@ -33,7 +33,9 @@ final class UITests: XCTestCase {
     private func visit(_ path: String, tap: Bool = true, wait seconds: TimeInterval = 4) -> String {
         _ = get("/reset")
         safari.open(URL(string: site + path)!)
-        sleep(5)
+        // The simulator can be very slow, wait for the page itself
+        for _ in 0..<40 where get("/hits").contains("localhost" + path) == false { sleep(1) }
+        sleep(4)
         if tap {
             safari.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45)).tap()
         }
@@ -50,36 +52,62 @@ final class UITests: XCTestCase {
         }
     }
 
-    private func turnOn() {
+    private func dump(_ name: String) {
+        shot(name)
+        let lines = settings.debugDescription.split(separator: "\n").filter {
+            $0.contains("Switch,") || $0.contains("StaticText,") || $0.contains("Button,")
+        }
+        print("PUFIK-UI \(name):\n" + lines.joined(separator: "\n"))
+    }
+
+    private func press(_ name: String, swipes: Int = 15) -> Bool {
+        for _ in 0...swipes {
+            for item in [settings.buttons[name].firstMatch, settings.staticTexts[name].firstMatch]
+            where item.exists && item.isHittable && item.frame.maxY < settings.frame.height - 110 {
+                item.tap()
+                sleep(4)
+                return true
+            }
+            settings.swipeUp(velocity: .slow)
+            sleep(1)
+        }
+        dump("no-\(name)")
+        return false
+    }
+
+    private func openExtensionPage() {
         let app = XCUIApplication()
-        app.launch()
-        sleep(2)
-        shot("app")
-        app.buttons["open-settings"].tap()
-        XCTAssertTrue(settings.wait(for: .runningForeground, timeout: 20))
-        sleep(4)
-        shot("settings")
-        let row = settings.staticTexts["Pufik Block"].firstMatch
-        if settings.switches.count == 0, row.exists { row.tap(); sleep(3) }
-        print("PUFIK settings before:\n\(settings.debugDescription)")
+        for _ in 0..<2 {
+            app.launch()
+            sleep(3)
+            shot("app")
+            app.buttons["open-settings"].tap()
+            _ = settings.wait(for: .runningForeground, timeout: 30)
+            if settings.switches.firstMatch.waitForExistence(timeout: 30) { return }
+            if settings.staticTexts["Pufik Block"].firstMatch.exists, press("Pufik Block", swipes: 0) { return }
+        }
+        settings.terminate()
+        settings.launch()
+        sleep(5)
+        _ = press("Apps") && press("Safari") && press("Extensions") && press("Pufik Block")
+    }
+
+    private func turnOn() {
+        openExtensionPage()
+        dump("extension")
         let toggle = settings.switches.firstMatch
+        XCTAssertTrue(toggle.waitForExistence(timeout: 10), "no extension page")
         if toggle.exists, (toggle.value as? String) != "1" {
             toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.93, dy: 0.5)).tap()
-            sleep(3)
+            sleep(4)
         }
-        shot("enabled")
-        let all = settings.staticTexts["All Websites"].firstMatch
-        if all.waitForExistence(timeout: 5) == false { settings.swipeUp(); sleep(1) }
-        print("PUFIK settings after:\n\(settings.debugDescription)")
-        if all.exists {
-            all.tap()
-            sleep(2)
-            shot("all-websites")
-            let allow = settings.staticTexts["Allow"].firstMatch
-            if allow.exists { allow.tap() } else { settings.buttons["Allow"].firstMatch.tap() }
-            sleep(2)
+        dump("enabled")
+        let row = settings.staticTexts["All Websites"].exists ? "All Websites" : "Other Websites"
+        if press(row, swipes: 3) {
+            dump("all-websites")
+            _ = press("Allow", swipes: 0)
         }
-        shot("allowed")
+        dump("allowed")
     }
 
     func testSafari() {
